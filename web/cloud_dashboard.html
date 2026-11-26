@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07132d">
+  <meta name="alpha-api-base" content="">
+  <title>AlphaTrainer — Centro de controlo</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <style>
+    :root{color-scheme:dark;--bg:#06112a;--panel:#0d1b38;--panel2:#102447;--line:#1d3964;--text:#f2f7ff;--muted:#a9bad5;--blue:#087cff;--cyan:#12c8f5;--green:#32d69a;--amber:#ffbd45;--red:#ff7184;--purple:#a58bff;--shadow:0 18px 48px #02081766}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#123b78 0,transparent 35%),radial-gradient(ellipse at 0 45%,#102653 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit}button{border:1px solid transparent;border-radius:11px;padding:11px 15px;background:linear-gradient(110deg,var(--blue),#0756d9);color:#fff;font-weight:750;cursor:pointer;transition:filter .15s,transform .15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.48;cursor:not-allowed;transform:none}button.secondary{background:#1b3155;border-color:#29466f}button.danger{background:#692b43;border-color:#98415c}a{color:inherit;text-decoration:none}
+    .app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:228px;padding:23px 15px;background:linear-gradient(180deg,#07152fef,#06122cf7);border-right:1px solid #1c3760;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 26px}.brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#11bdf7,#0758d5);font-size:25px;font-weight:900;box-shadow:0 0 26px #078bff55}.brand strong{display:block;font-size:18px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:11px}.nav-label{padding:10px 12px;color:#7187aa;text-transform:uppercase;letter-spacing:1.2px;font-size:10px;font-weight:800}.nav{display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:11px;color:#c5d2e8;font-weight:650;font-size:13px}.nav a:hover,.nav a.active{background:linear-gradient(100deg,#086fe9,#064bb9);border-color:#168aff;color:white;box-shadow:0 8px 24px #006eff35}.nav-icon{width:21px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;padding:17px 10px 5px;border-top:1px solid #1b3152;color:#8fa4c4;font-size:11px}.sidebar-bottom strong{display:block;color:#dce9ff;font-size:13px;margin-bottom:3px}
+    .main{margin-left:228px;min-height:100vh;padding:0 30px 34px;max-width:1700px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1b3154;margin-bottom:25px}.top-brand{font-weight:800;font-size:17px}.top-brand span{color:var(--cyan)}.top-meta{display:flex;align-items:center;gap:15px;color:#d6e4fa;font-size:12px}.secure{display:inline-flex;align-items:center;gap:7px;color:#8fe8c4}.user-chip{border-left:1px solid #294064;padding-left:15px;max-width:230px;overflow-wrap:anywhere}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid #25436e;border-radius:99px;color:#a8c9f3;background:#0a1c3b;font-size:10px;letter-spacing:1px;font-weight:800}.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);align-items:center;gap:18px;padding:30px 32px;margin-bottom:18px;border:1px solid #1e5793;border-radius:21px;background:radial-gradient(circle at 80% 45%,#0756a966,transparent 30%),linear-gradient(110deg,#0d2850,#091a38 62%,#07152f);box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #087bff40;border-radius:50%;right:5%;top:-150px;box-shadow:0 0 0 25px #087bff0a,0 0 0 55px #087bff08;pointer-events:none}.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-2px;line-height:1.05;margin:13px 0 10px}.hero h1 span{background:linear-gradient(90deg,#fff,#15c7f7);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#b6c8e3;max-width:650px;margin:0 0 19px;font-size:15px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}.hero-art{position:relative;z-index:1;justify-self:center;width:min(100%,260px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0b8dff38 0,#087bff10 42%,transparent 68%)}.brain{font-size:clamp(92px,13vw,150px);filter:drop-shadow(0 0 24px #08aaffaa)}
+    .notice{padding:12px 15px;border:1px solid #29456d;border-left:3px solid #6f9fff;border-radius:12px;margin:0 0 17px;background:#102342;color:#dce9ff;white-space:pre-wrap;overflow-wrap:anywhere}.notice.success{border-left-color:var(--green)}.notice.error{border-left-color:var(--red)}.hidden{display:none!important}.card{background:linear-gradient(145deg,#102344f2,#0b1934f5);border:1px solid var(--line);border-radius:17px;padding:19px;min-width:0;box-shadow:0 10px 28px #02081725}.card h2{font-size:17px;margin:0 0 14px;letter-spacing:-.2px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 13px}.section-head h2{font-size:19px;margin:0}.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 18px}.stat{padding:17px;border-radius:15px;background:linear-gradient(140deg,#102b53,#0b1c39);border:1px solid #214573}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#a9bfdf;font-size:12px}.stat-icon{font-size:21px}.stat strong{display:block;font-size:28px;line-height:1.2;margin-top:8px}.stat small{color:#8fa6c8;font-size:11px}.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.feature{padding:17px;border-radius:15px;background:#0d1d3b;border:1px solid #21416b}.feature .f-icon{font-size:26px;margin-bottom:8px}.feature strong{display:block;font-size:14px}.feature p{font-size:11px;color:var(--muted);margin:5px 0 12px;min-height:34px}.feature a{font-size:11px;color:#52caff;font-weight:800}.content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid>.wide{grid-column:1/-1}
+    .field{display:grid;gap:7px;margin:12px 0}label{font-size:12px;color:#aebed8}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #294267;border-radius:10px;background:#08152d;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:#168aff;box-shadow:0 0 0 3px #087bff20}textarea{min-height:110px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px}.toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.muted{color:var(--muted)}.model{padding:11px 0;border-top:1px solid #20385c;overflow-wrap:anywhere}.model:first-child{margin-top:7px}.model strong{color:#eaf3ff}.empty{padding:17px;text-align:center;color:#8fa5c7;border:1px dashed #294267;border-radius:12px;font-size:12px}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-grid a{padding:13px;border-radius:12px;border:1px solid #28518a;background:#102c56;color:#e8f4ff;font-size:12px;font-weight:750}.quick-grid a span{display:block;color:#79cfff;font-size:20px;margin-bottom:4px}.account{display:flex;justify-content:space-between;align-items:center;gap:12px}.account strong{display:block;overflow-wrap:anywhere}.account small{color:var(--muted)}footer{color:#8298ba;font-size:11px;margin-top:25px;padding:16px 0;border-top:1px solid #1b3154}
+    @media(max-width:1050px){.sidebar{width:196px}.main{margin-left:196px;padding:0 20px 28px}.stats,.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .45fr;padding:25px}.content-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){.sidebar{position:sticky;top:0;inset:auto;width:auto;height:auto;padding:8px 10px;background:#07152ff5;border-right:0;border-bottom:1px solid #1c3760;backdrop-filter:blur(16px)}.brand{padding:3px 4px 8px}.brand-mark{width:33px;height:33px;font-size:19px;border-radius:10px}.brand strong{font-size:15px}.brand small{font-size:9px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:0 0 auto;padding:8px 10px;font-size:11px;gap:6px;white-space:nowrap}.nav-icon{font-size:14px;width:auto}.main{margin-left:0;padding:0 13px 25px}.topbar{height:52px;margin-bottom:15px}.top-brand{font-size:14px}.top-meta{font-size:10px;gap:8px}.user-chip{max-width:115px;padding-left:8px}.hero{grid-template-columns:1fr;padding:22px 18px;min-height:0}.hero h1{font-size:38px}.hero p{font-size:13px}.hero-art{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.feature-grid,.grid{grid-template-columns:1fr}.grid>.wide{grid-column:auto}.section-head{margin-top:21px}.card{padding:16px}.account{align-items:flex-start;flex-direction:column}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Navegação principal">
+    <div class="brand"><div class="brand-mark">A</div><div><strong>AlphaTrainer</strong><small>Framework Educacional de IA</small></div></div>
+    <div class="nav-label">Plataforma</div>
+    <nav class="nav">
+      <a class="active" href="#inicio"><span class="nav-icon">⌂</span>Início</a>
+      <a href="#modelos"><span class="nav-icon">⬡</span>Meus Modelos</a>
+      <a href="#datasets"><span class="nav-icon">▤</span>Datasets</a>
+      <a href="#treinamento"><span class="nav-icon">▷</span>Treinamento</a>
+      <a href="#avaliacao"><span class="nav-icon">▥</span>Avaliação</a>
+      <a href="#relatorios"><span class="nav-icon">▧</span>Relatórios</a>
+      <a href="#comparar"><span class="nav-icon">⚖</span>Comparar</a>
+      <a href="#configuracoes"><span class="nav-icon">⚙</span>Configurações</a>
+      <a href="#sobre"><span class="nav-icon">ⓘ</span>Sobre</a>
+    </nav>
+    <div class="sidebar-bottom"><strong>Alpha Technologies</strong>Inovação que aprende contigo.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><div class="top-brand">ALPHA<span>TRAINER</span></div><div class="top-meta"><span class="secure">◆ Sistema seguro</span><span class="user-chip" id="top-account">Sessão não iniciada</span></div></div>
+
+    <section id="inicio" class="hero">
+      <div>
+        <span class="eyebrow">ALPHA TECHNOLOGIES · PLATAFORMA DE IA</span>
+        <h1>Alpha<span>Trainer</span></h1>
+        <p>Cria, treina, testa, avalia e gere os teus próprios modelos de inteligência artificial num só lugar.</p>
+        <div class="hero-actions"><a href="#criar-modelo"><button type="button">＋ Criar modelo</button></a><a href="#sobre"><button type="button" class="secondary">Conhecer plataforma</button></a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="brain">◉</div></div>
+    </section>
+
+    <div id="status" class="notice" role="status" aria-live="polite">A carregar configuração segura...</div>
+
+    <section id="auth-panel" class="card hidden">
+      <h2>Entrar no AlphaTrainer</h2>
+      <p class="muted">A tua sessão é protegida pelo Firebase Authentication.</p>
+      <div class="grid"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password"></div></div>
+      <div class="field"><label for="display-name">Nome (para criar conta)</label><input id="display-name" autocomplete="name"></div>
+      <button id="login">Entrar</button><button id="register" class="secondary">Criar conta</button><button id="reset-password" class="secondary">Recuperar palavra-passe</button>
+    </section>
+
+    <section id="cloud-panel" class="hidden">
+      <div class="card account" style="margin-bottom:16px"><div><strong id="account-label">Sessão iniciada</strong><small>Token gerido pelo Firebase Authentication</small></div><button id="logout" class="secondary">Terminar sessão</button></div>
+
+      <div class="section-head"><div><h2>Visão geral</h2><p>Resumo atualizado a partir da tua conta cloud.</p></div></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-top"><span>Modelos cloud</span><span class="stat-icon">⬡</span></div><strong id="stat-models">—</strong><small>Modelos na tua conta</small></article>
+        <article class="stat"><div class="stat-top"><span>Tarefas em curso</span><span class="stat-icon">⚡</span></div><strong id="stat-running">—</strong><small>Treinos ativos ou na fila</small></article>
+        <article class="stat"><div class="stat-top"><span>Tarefas concluídas</span><span class="stat-icon">✓</span></div><strong id="stat-completed">—</strong><small>Treinos concluídos</small></article>
+        <article class="stat"><div class="stat-top"><span>Estado da conta</span><span class="stat-icon">◆</span></div><strong style="font-size:19px">Protegida</strong><small>Autenticação Firebase</small></article>
+      </div>
+
+      <div class="section-head"><div><h2>Ferramentas principais</h2><p>Acede rapidamente às áreas de trabalho.</p></div></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="f-icon">🧠</div><strong>Treinamento inteligente</strong><p>Envia tarefas de treino e acompanha a execução cloud.</p><a href="#treinamento">Abrir treinamento →</a></article>
+        <article class="feature"><div class="f-icon">📊</div><strong>Avaliação precisa</strong><p>Executa avaliações numéricas sobre os teus modelos.</p><a href="#avaliacao">Avaliar modelo →</a></article>
+        <article class="feature"><div class="f-icon">⬡</div><strong>Modelos personalizados</strong><p>Cria, seleciona, importa e exporta modelos.</p><a href="#modelos">Gerir modelos →</a></article>
+        <article class="feature"><div class="f-icon">⚡</div><strong>Aprendizagem cloud</strong><p>Consulta o estado das tarefas submetidas ao servidor.</p><a href="#tarefas">Ver tarefas →</a></article>
+      </div>
+
+      <div class="section-head"><div><h2>Área de trabalho</h2><p>Funcionalidades ligadas à API AlphaTrainer.</p></div></div>
+      <div class="content-grid">
+        <section id="modelos" class="card">
+          <div class="toolbar"><h2>Meus modelos cloud</h2><button id="refresh" class="secondary">↻ Atualizar</button></div>
+          <div class="field"><label for="model-select">Modelo selecionado</label><select id="model-select"><option value="">Sem modelos</option></select></div>
+          <div id="model-list" class="muted"></div>
+        </section>
+        <section id="recent-models" class="card"><h2>Modelos recentes</h2><div id="recent-model-list" class="empty">Os teus modelos aparecerão aqui após a sincronização.</div></section>
+      </div>
+
+      <div class="grid" style="margin-top:15px">
+        <section id="criar-modelo" class="card">
+          <h2>Criar modelo</h2>
+          <div class="field"><label for="new-name">Nome</label><input id="new-name" value="AlphaCloudModel" maxlength="80"></div>
+          <div class="field"><label for="architecture">Arquitetura (ex.: 2,4,1)</label><input id="architecture" value="2,4,1"></div>
+          <div class="field"><label for="activation">Ativação escondida</label><select id="activation"><option value="relu">ReLU</option><option value="tanh">Tanh</option><option value="sigmoid">Sigmoid</option></select></div>
+          <button id="create-model">Criar modelo</button>
+        </section>
+        <section id="tarefas" class="card">
+          <div class="toolbar"><h2>Tarefas de treino cloud</h2><button id="refresh-jobs" class="secondary">↻ Atualizar</button></div>
+          <p class="muted">Acompanha o estado das tarefas enviadas. Os treinos continuam no servidor mesmo que feches esta página.</p>
+          <div id="jobs-list" aria-live="polite" class="muted">Ainda não foram carregadas tarefas.</div>
+        </section>
+      </div>
+
+      <div class="section-head"><div><h2>Treino e avaliação</h2><p>Executa operações no modelo selecionado.</p></div></div>
+      <div class="grid">
+        <section id="treinamento" class="card">
+          <h2>Treinamento</h2>
+          <div class="field"><label for="dataset">Dataset JSON: [[entradas],[alvos]]</label><textarea id="dataset">[[[0,0],[0]],[[0,1],[1]],[[1,0],[1]],[[1,1],[0]]]</textarea></div>
+          <div class="field"><label for="epochs">Épocas (máximo 100)</label><input id="epochs" type="number" min="1" max="100" value="10"></div>
+          <button id="train">Enviar treino cloud</button><div id="training-result" class="notice hidden"></div>
+        </section>
+        <section id="avaliacao" class="card">
+          <h2>Avaliação e previsão</h2>
+          <div class="field"><label for="prediction-inputs">Entradas numéricas (separadas por vírgulas)</label><input id="prediction-inputs" value="0,1"></div>
+          <button id="predict">Executar previsão</button><div id="prediction-result" class="notice hidden"></div>
+          <div class="field"><label>Dataset para avaliação</label><p class="muted" style="font-size:12px;margin:0">A avaliação utiliza o dataset JSON definido na secção Treinamento.</p></div>
+          <button id="evaluate" class="secondary">Avaliar modelo</button>
+        </section>
+      </div>
+
+      <div class="section-head"><div><h2>Gestão e interoperabilidade</h2><p>Importação, exportação e manutenção dos teus modelos.</p></div></div>
+      <div class="grid">
+        <section id="relatorios" class="card">
+          <h2>Relatórios e formato AMF</h2>
+          <p class="muted">Exporta um modelo no formato Alpha Model Format ou importa um ficheiro compatível.</p>
+          <div class="field"><label for="amf-name">Nome do modelo importado</label><input id="amf-name" value="AlphaImported" maxlength="80"></div>
+          <div class="field"><label for="amf-file">Ficheiro AMF (máximo 1 MiB na API cloud)</label><input id="amf-file" type="file" accept=".amf,application/vnd.alphatrainer.amf"></div>
+          <button id="import-amf">Importar AMF</button><button id="export-amf" class="secondary">Exportar modelo selecionado</button>
+        </section>
+        <section id="comparar" class="card">
+          <h2>Comparar modelos</h2>
+          <p class="muted">Seleciona modelos na lista e utiliza os resultados de avaliação para comparar o seu desempenho.</p>
+          <div class="empty">A comparação avançada será ligada quando a API disponibilizar o endpoint correspondente.</div>
+        </section>
+        <section id="datasets" class="card">
+          <h2>Datasets</h2>
+          <p class="muted">Nesta versão cloud, os dados de treino e avaliação são fornecidos no campo Dataset JSON da secção Treinamento.</p>
+          <a href="#treinamento"><button type="button" class="secondary">Abrir dataset de treino</button></a>
+        </section>
+        <section id="configuracoes" class="card">
+          <h2>Configurações e segurança</h2>
+          <p class="muted">A sessão utiliza Firebase Authentication. Os tokens são obtidos diretamente do Firebase e não são guardados por este cliente.</p>
+          <button id="delete-model" class="danger">Eliminar modelo selecionado</button>
+        </section>
+      </div>
+      <section id="sobre" class="card" style="margin-top:15px"><h2>Sobre o AlphaTrainer</h2><p class="muted">Framework Educacional de IA da Alpha Technologies. Uma plataforma independente para criar, treinar, testar, avaliar e gerir modelos de inteligência artificial.</p><span class="eyebrow">ALPHATRAINER · CLOUD</span></section>
+    </section>
+    <footer>AlphaTrainer · Alpha Technologies · Usa HTTPS em produção. Os tokens de autenticação são obtidos diretamente do Firebase.</footer>
+  </main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="/assets/alpha_cloud.js"></script>
+<script src="/assets/cloud_dashboard.js"></script>
+</body>
+</html>

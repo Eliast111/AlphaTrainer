@@ -1,0 +1,3 @@
+# Dependências opcionais apenas para o servidor/API cloud.
+Flask>=3.0,<4
+waitress>=3.0,<4

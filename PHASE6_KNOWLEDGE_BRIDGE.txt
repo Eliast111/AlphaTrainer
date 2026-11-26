@@ -1,0 +1,20 @@
+ALPHATRAINER — FASE 6: LIGACAO DO CONHECIMENTO AO TREINO
+
+Ficheiros incluídos:
+- continuous_learning/knowledge_bridge.py
+- continuous_learning/__init__.py (exporta KnowledgeTrainingBridge)
+- tests/test_continuous_learning_knowledge.py
+
+Instalação no Termux (a partir de ~/AlphaTrainer):
+  unzip -o ~/storage/downloads/AlphaTrainer-Fase6-knowledge-bridge.zip -d .
+  python -m py_compile continuous_learning/*.py tests/test_continuous_learning*.py
+  python -m unittest tests.test_continuous_learning_knowledge -v
+
+A ponte espera que KnowledgeManager.list_all() devolva uma lista de registos
+com os campos "id" e "content". O treino exige seleção explícita de IDs e
+um conversor adequado à arquitetura. Não há treino automático, avaliação
+automática nem aprovação automática.
+
+Para redes densas, o conversor deve devolver uma amostra numérica (inputs,
+targets). Para um modelo de linguagem compatível, pode devolver o texto.
+A avaliação continua a exigir um conjunto de validação separado.

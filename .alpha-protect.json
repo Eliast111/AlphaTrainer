@@ -1,0 +1,28 @@
+{
+  "project": "AlphaTrainer",
+  "version": 1,
+  "protected_directories": [
+    "secrets",
+    "private",
+    "credentials",
+    "backups"
+  ],
+  "protected_patterns": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    "*.keystore",
+    "service-account*.json",
+    "firebase-adminsdk*.json",
+    "*secret*",
+    "*credential*",
+    "*token*",
+    "*.sqlite",
+    "*.sqlite3",
+    "*.db"
+  ],
+  "never_delete_original_files": true
+}

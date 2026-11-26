@@ -1,0 +1,31 @@
+ALPHATRAINER — FASE 5 (LOCAL LEARNING)
+
+Esta cópia integra:
+- treino e avaliação locais através dos motores universais;
+- gestão e validação de datasets;
+- checkpoints de sessão e retoma do treino;
+- estado dos otimizadores SGD, Momentum e Adam;
+- SDK local Python;
+- adaptadores explícitos para modelos personalizados;
+- persistência JSON opt-in para modelos personalizados;
+- testes de integração e validação de estados não confiáveis.
+
+Persistência de modelos personalizados:
+1. A aplicação regista explicitamente o adaptador confiável no ModelManager.
+2. O adaptador implementa export_state(model) e restore_state(state).
+3. O estado tem de ser compatível com JSON estrito e conter apenas dados.
+4. Na recuperação, o adaptador deve ser novamente registado antes de load_all().
+5. Sem adaptador confiável, o modelo personalizado não é carregado.
+
+Segurança:
+- Não é utilizado pickle.
+- Não são importados módulos a partir de checkpoints.
+- Adaptadores sem suporte de exportação/restauro continuam a ser ignorados com aviso.
+- Os formatos antigos V1 e V2 sem model_formats continuam compatíveis.
+
+Validação isolada desta cópia:
+- 478 testes aprovados.
+- Testes específicos de SDK, adaptadores e persistência personalizada aprovados.
+- Validação no Termux/Android: 478 testes executados, todos aprovados.
+
+Nota: a lista de funcionalidades descreve o código e os testes presentes nesta cópia; não substitui a validação no dispositivo nem declara suporte a SDKs de outras linguagens.

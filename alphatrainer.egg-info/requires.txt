@@ -1,0 +1,5 @@
+flet==1.1.2
+
+[cloud]
+Flask<4,>=3.0
+waitress<4,>=3.0

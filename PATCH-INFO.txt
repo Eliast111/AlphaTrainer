@@ -1,0 +1,21 @@
+ALPHATRAINER - PATCH FASE 4
+==========================
+
+Este patch contem os ficheiros atualizados para a Fase 4.
+
+ANTES DE APLICAR:
+1. Fazer backup do projeto.
+2. Aplicar o patch na raiz de ~/AlphaTrainer.
+3. Executar os testes indicados na conversa.
+
+Ficheiros:
+- persistence/manager.py
+- models/manager.py
+- checkpoints/__init__.py
+- checkpoints/lm_checkpoint.py
+- tests/test_model_manager.py
+- tests/test_versioned_persistence.py
+- README.md
+- ARCHITECTURE.md
+
+O manifesto V1 continua a ser lido. O novo formato de escrita e V2.

@@ -1,0 +1,29 @@
+ALPHATRAINER — FASE 7 COMPLETA
+
+Esta atualizacao integra a Fase 7 — Multi-AI e Plugins.
+
+Inclui:
+- Execucao de varios modelos com resultados independentes.
+- Pipelines sequenciais com validacao integral antes da execucao.
+- Gestao local de plugins com versoes e permissoes declaradas.
+- Ativacao explicita; plugins novos ficam desativados por defeito.
+- Integracao no AlphaCore e testes automatizados.
+
+INSTALACAO NO TERMUX
+
+1. Mantem uma copia de seguranca do projeto antes de atualizar.
+2. Extrai AlphaTrainer-Fase7-COMPLETA.zip para ~/AlphaTrainer.
+3. Na pasta do projeto, executa:
+
+   python -m py_compile multi_ai/*.py plugins/*.py models/plugins.py core/alpha_core.py
+   python -m unittest discover -s tests -t . -q
+
+A suite completa passou em ambiente de validacao com 565 testes.
+Executa os testes no teu Termux para confirmar o resultado no dispositivo.
+
+SEGURANCA
+
+O sistema nao importa plugins a partir de ficheiros nem executa codigo externo
+automaticamente. Regista apenas builders que a aplicacao conhece e confia.
+A gestao de permissoes controla a ativacao no AlphaTrainer; nao constitui uma
+sandbox do sistema operativo para codigo arbitrario.

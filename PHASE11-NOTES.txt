@@ -1,0 +1,22 @@
+AlphaTrainer - Fase 11: adaptador externo chamavel
+
+Ficheiros incluidos:
+- models/external.py (novo): modelo e adaptador que implementam o contrato ModelAdapter.
+- sdk/developer.py (atualizado): adiciona DeveloperSDK.register_external_model().
+- sdk/__init__.py (atualizado): exporta os novos tipos publicos.
+- tests/test_external_model_adapter.py (novo): testes do runtime, capacidades e Multi-AI.
+
+Capacidades declaradas:
+- predict e/ou generate, conforme os callbacks fornecidos.
+- train, evaluate, forward, resume e export permanecem desativados.
+
+Seguranca/limites:
+- callbacks fornecidos explicitamente pelo programador; sao codigo confiavel, nao sandbox.
+- sem imports de PyTorch/TensorFlow/ONNX, sem rede e sem dependencias novas.
+- os callbacks externos nao sao persistidos como codigo nem exportados como pesos.
+
+Validacao efetuada nesta copia de verificacao:
+- 27 testes direcionados: OK.
+- suite completa: 660 testes, OK (34 skipped).
+
+Executar novamente os testes no Termux depois de aplicar o patch.
