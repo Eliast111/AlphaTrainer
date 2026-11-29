@@ -1,14 +1,24 @@
 """
-AlphaTrainer 1.1
-Ponto de entrada principal.
+AlphaTrainer — ponto de entrada CLI e WSGI.
 
-  python main.py                  menu interativo
-  python main.py demo xor         exemplo pronto a usar
-  python main.py train --help     treinar com os teus dados
-  python main.py lm-train --help  modelo de linguagem (Transformer)
+CLI:
+  python main.py
+  python main.py demo xor
+
+Vercel:
+  A Vercel importa a variável global `app`.
+  O servidor Waitress continua reservado ao arranque local via serve_cloud.py.
 """
 
 import sys
+
+# A aplicação cloud é criada uma única vez e exportada para a Vercel.
+# Em instalações locais sem as dependências cloud opcionais, o CLI continua
+# disponível; a publicação cloud deve instalar Flask via requirements.txt.
+try:
+    from serve_cloud import app
+except (ImportError, RuntimeError):
+    app = None
 
 from cli.commands import run
 from cli.interactive import Menu

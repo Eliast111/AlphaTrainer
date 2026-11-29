@@ -1,2 +1,3 @@
-# AlphaTrainer nao tem dependencias externas (apenas biblioteca padrao).
-# Requer Python 3.8 ou superior.
+# Dependências da API cloud na Vercel.
+# Waitress não é necessário: a Vercel invoca a aplicação WSGI diretamente.
+Flask>=3.0,<4
