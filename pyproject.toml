@@ -72,3 +72,6 @@ py-modules = ['cloud_api', 'flet_app', 'install_profile_gallery', 'main', 'serve
 where = ["."]
 include = ['ai_runtime*', 'alpha_math*', 'amf*', 'checkpoints*', 'cli*', 'cloud*', 'config*', 'continuous_learning*', 'core*', 'data*', 'evaluation*', 'hybrid*', 'knowledge*', 'language*', 'learning*', 'memory*', 'models*', 'multi_ai*', 'neural*', 'optimization*', 'persistence*', 'plugins*', 'registry*', 'sdk*', 'security*', 'training*', 'transformer*', 'visualization*']
 exclude = ["tests", "tests.*"]
+
+[tool.vercel]
+entrypoint = "serve_cloud:app"
